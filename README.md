@@ -5,9 +5,11 @@ synthetic changelog. The harness records the request, model output, tool
 proposal, allow/deny decision, and result. The next step shows the result in the
 model's context.
 
-Download and open **viewer.html** in a browser, or inspect the allowed and
-denied JSON traces right on GitHub. These examples are deterministic fixtures,
-not recordings of live inference. The viewer makes no external calls.
+[Read the live trace](trace-live.json) on GitHub, or download and open
+[viewer.html](viewer.html). The live trace records a local GPT-4o mini run:
+the model listed changes, selected the viewer change to inspect, then wrote a
+release brief. The allowed and denied fixture traces are scripted examples.
+Playback makes no external calls and never spends model credits.
 
 ## Run it
 Requires Python 3.9+; no packages to install.
