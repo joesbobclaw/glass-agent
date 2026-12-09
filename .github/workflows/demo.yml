@@ -1,0 +1,21 @@
+name: Replay Glass Agent fixtures
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - run: |
+          python3 glass.py fixture | tee /tmp/allowed.json
+          python3 glass.py denied-fixture | tee /tmp/denied.json
+          diff trace-allowed.json /tmp/allowed.json
+          diff trace-denied.json /tmp/denied.json
